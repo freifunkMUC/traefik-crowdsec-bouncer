@@ -24,7 +24,7 @@ jobs: # Docs: <https://git.io/JvxXE>
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
 
-      - uses: gacts/gitleaks@4fd785dcdaf557fda64e05b0ae033b8f7d82fb81 # v1.3.3
+      - uses: gacts/gitleaks@cefb14c48dd747562cb3de7727c1fdb4001839ec # v1.4.0
         with:
           config-path: .gitleaks.toml
 
