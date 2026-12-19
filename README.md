@@ -73,7 +73,7 @@ The web service configuration is managed via environment variables:
 - `HEALTH_CHECKER_TIMEOUT_DURATION` - [Golang string representation of a duration](https://pkg.go.dev/time#ParseDuration) to wait for the bouncer's answer before failing the health check. Defaults to 2s
 - `PORT` - Change the listening port of the web server. Defaults to 8080
 - `GIN_MODE` - The published container image defaults to `release`. If you build/run the binary directly rather than via the image, Gin itself defaults to "debug" mode unless you set this to `release`
-- `TRUSTED_PROXIES` - List of trusted proxies' IP addresses in CIDR format, delimited by commas. Defaults to `0.0.0.0/0`. **Read the [Security](#security) section before relying on the default.**
+- `TRUSTED_PROXIES` - List of trusted proxies' IP addresses in CIDR format, delimited by commas. Defaults to `0.0.0.0/0,::/0`. **Read the [Security](#security) section before relying on the default.**
 
 ## Stream Mode
 
@@ -94,7 +94,7 @@ Trade-offs to be aware of:
 
 ## Security
 
-`TRUSTED_PROXIES` defaults to `0.0.0.0/0`, meaning the bouncer trusts the `X-Forwarded-For`/`X-Real-Ip` header from *any* source by default. This is necessary for `/api/v1/forwardAuth` to see the real client IP when called by Traefik, but it also means: **anyone who can reach the bouncer's port directly can set an arbitrary `X-Forwarded-For` header and bypass every CrowdSec ban.** The bouncer itself cannot fully close this gap, since Traefik's own IP is not knowable in advance across all deployment types (Docker, Kubernetes, bare metal, ...).
+`TRUSTED_PROXIES` defaults to `0.0.0.0/0,::/0`, meaning the bouncer trusts the `X-Forwarded-For`/`X-Real-Ip` header from *any* source by default. This is necessary for `/api/v1/forwardAuth` to see the real client IP when called by Traefik, but it also means: **anyone who can reach the bouncer's port directly can set an arbitrary `X-Forwarded-For` header and bypass every CrowdSec ban.** The bouncer itself cannot fully close this gap, since Traefik's own IP is not knowable in advance across all deployment types (Docker, Kubernetes, bare metal, ...).
 
 Because of this:
 

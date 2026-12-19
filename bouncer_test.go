@@ -97,6 +97,17 @@ func TestForwardAuthBannedIp(t *testing.T) {
 	assert.Equal(t, 403, w.Code)
 	assert.Equal(t, "Forbidden", w.Body.String())
 }
+func TestForwardAuthTrustsForwardedForFromIPv6Proxy(t *testing.T) {
+	router, _ := setupRouter()
+
+	w := httptest.NewRecorder()
+	req, _ := http.NewRequest("GET", "/api/v1/forwardAuth?secret=test-secret", nil)
+	req.RemoteAddr = "[fd00::1]:48328"
+	req.Header.Set("X-Forwarded-For", "127.0.0.1")
+	router.ServeHTTP(w, req)
+
+	assert.Equal(t, 200, w.Code)
+}
 func TestForwardAuthValidIp(t *testing.T) {
 	router, _ := setupRouter()
 
